@@ -1,0 +1,1313 @@
+/* ==========================================================================
+   TESLA / SPACEX INSPIRED AEROSPACE TELEMETRY DESIGN SYSTEM
+   Autonomous Optical Inspection // PCB Vision Telemetry
+   ========================================================================== */
+
+:root {
+  --bg-pitch: #000000;
+  --bg-deep: #050507;
+  --bg-panel: #0a0a0c;
+  --bg-elevated: #111115;
+  --bg-glass: rgba(12, 12, 16, 0.7);
+  
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-bright: rgba(255, 255, 255, 0.4);
+  
+  --text-pure: #ffffff;
+  --text-silver: #d4d4d8;
+  --text-muted: #71717a;
+  --text-dark: #3f3f46;
+  
+  --telemetry-green: #22c55e;
+  --telemetry-red: #ef4444;
+  --telemetry-amber: #f59e0b;
+  --telemetry-blue: #38bdf8;
+  
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'D-DIN', monospace;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-pitch);
+  color: var(--text-pure);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle aerospace grid backdrop */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Monospace Utilities */
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.tracking-wide {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tracking-widest {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR (Tesla / SpaceX Minimalist Fixed Header)
+   ========================================================================== */
+.spacex-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 3.5rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  text-decoration: none;
+  color: var(--text-pure);
+}
+
+.brand-symbol {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--text-pure);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.brand-symbol::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--text-pure);
+}
+
+.brand-text {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-item a {
+  color: var(--text-silver);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  position: relative;
+  padding: 0.35rem 0;
+}
+
+.nav-item a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--text-pure);
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-item a:hover {
+  color: var(--text-pure);
+}
+
+.nav-item a:hover::after {
+  width: 100%;
+}
+
+.nav-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--telemetry-green);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--telemetry-green);
+  animation: pulse-telemetry 2s infinite ease-in-out;
+}
+
+@keyframes pulse-telemetry {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* Stark Aerospace Buttons */
+.btn-aerospace-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-aerospace-white:hover {
+  background: transparent;
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.btn-aerospace-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  padding: 0.85rem 2rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-aerospace-ghost:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   HERO SECTION (Full Viewport, Cinematic, Monolithic Monospace Telemetry)
+   ========================================================================== */
+.hero-viewport {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10rem 3.5rem 4rem;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 30%, #15151b 0%, #000000 70%);
+}
+
+.hero-main {
+  max-width: 1200px;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-tag::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+.hero-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+
+.hero-sub {
+  max-width: 680px;
+  font-size: 1.05rem;
+  color: var(--text-silver);
+  line-height: 1.7;
+  font-weight: 400;
+  margin-bottom: 3rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Monolithic Telemetry Strip */
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 3rem;
+  margin-top: 4rem;
+}
+
+.telemetry-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.telemetry-num {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+
+.telemetry-num span {
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.telemetry-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   MISSION CONTROL SECTION (Layout Container)
+   ========================================================================== */
+.section-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 7rem 3.5rem;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 12px;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+.section-head {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  font-size: 0.95rem;
+  color: var(--text-silver);
+  max-width: 720px;
+  margin-bottom: 3.5rem;
+}
+
+/* ==========================================================================
+   OPTICAL SENSOR INSPECTION SUITE (Heads-Up Display Interface)
+   ========================================================================== */
+.hud-station {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-hairline);
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Corner Reticle Accents for Aerospace HUD */
+.hud-reticle-tl, .hud-reticle-tr, .hud-reticle-bl, .hud-reticle-br {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud-reticle-tl { top: 8px; left: 8px; border-top: 1px solid var(--border-bright); border-left: 1px solid var(--border-bright); }
+.hud-reticle-tr { top: 8px; right: 8px; border-top: 1px solid var(--border-bright); border-right: 1px solid var(--border-bright); }
+.hud-reticle-bl { bottom: 8px; left: 8px; border-bottom: 1px solid var(--border-bright); border-left: 1px solid var(--border-bright); }
+.hud-reticle-br { bottom: 8px; right: 8px; border-bottom: 1px solid var(--border-bright); border-right: 1px solid var(--border-bright); }
+
+/* Station Control Bar */
+.hud-control-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-panel);
+}
+
+.hud-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hud-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hud-pill strong {
+  color: var(--text-pure);
+}
+
+/* Sample Target Switcher */
+.target-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.target-btn {
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 1px;
+  transition: all 0.2s;
+}
+
+.target-btn:hover {
+  border-color: var(--border-subtle);
+  color: var(--text-pure);
+}
+
+.target-btn.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+/* Station Grid Layout */
+.hud-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  min-height: 640px;
+}
+
+@media (max-width: 1024px) {
+  .hud-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Optical Canvas Stage */
+.optical-viewport {
+  padding: 2rem;
+  background: #000000;
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.viewport-telemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.view-selector {
+  display: flex;
+  border: 1px solid var(--border-hairline);
+}
+
+.view-btn {
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-hairline);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-btn:last-child {
+  border-right: none;
+}
+
+.view-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-pure);
+}
+
+/* The Optical Comparison Canvas */
+.optical-canvas-frame {
+  position: relative;
+  flex: 1;
+  min-height: 480px;
+  max-height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050507;
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+  user-select: none;
+}
+
+.optical-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 520px;
+  aspect-ratio: 1/1;
+  margin: auto;
+  overflow: hidden;
+}
+
+.layer-clean, .layer-defects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.layer-clean img, .layer-defects img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.layer-defects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  border-right: 1px solid #ffffff;
+  box-shadow: 2px 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.hairline-handle {
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 1px solid #ffffff;
+  background: #000000;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.handle-crosshair {
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+}
+
+/* HUD Viewport Coordinates Badge */
+.stage-hud-badge {
+  position: absolute;
+  padding: 0.25rem 0.6rem;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-silver);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.badge-top-left { top: 12px; left: 12px; }
+.badge-bottom-right { bottom: 12px; right: 12px; color: var(--text-muted); }
+
+/* Loading Overlay Curtain */
+.loading-curtain {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.loading-curtain.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.spinner-ring {
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin-aerospace 0.8s linear infinite;
+}
+
+@keyframes spin-aerospace {
+  to { transform: rotate(360deg); }
+}
+
+
+/* Aerospace Telemetry Inspector Sidebar */
+.telemetry-sidebar {
+  padding: 2rem;
+  background: var(--bg-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  max-height: 700px;
+}
+
+/* System Status Block */
+.status-block {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border-hairline);
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-block.fail {
+  border-left: 3px solid var(--telemetry-red);
+}
+
+.status-block.pass {
+  border-left: 3px solid var(--telemetry-green);
+}
+
+.status-indicator-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.fail .status-indicator-title { color: var(--telemetry-red); }
+.pass .status-indicator-title { color: var(--telemetry-green); }
+
+.status-indicator-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-top: 0.2rem;
+}
+
+.status-metric {
+  text-align: right;
+}
+
+.status-metric-val {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.status-metric-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+/* Filter Matrix */
+.filter-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-strip-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.matrix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.matrix-chip {
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.matrix-chip.active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-subtle);
+  color: var(--text-pure);
+}
+
+.matrix-chip .chip-code {
+  font-size: 0.6rem;
+  color: var(--text-dark);
+}
+
+.matrix-chip.active .chip-code {
+  color: var(--text-muted);
+}
+
+/* Telemetry Anomaly Log Table */
+.anomaly-table-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.anomaly-table-head {
+  display: grid;
+  grid-template-columns: 2.5rem 1.4fr 1.2fr 1fr;
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.anomaly-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.anomaly-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1.4fr 1.2fr 1fr;
+  align-items: center;
+  padding: 0.75rem 0.85rem;
+  background: #000000;
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+
+.anomaly-row:hover {
+  border-color: #ffffff;
+  background: var(--bg-elevated);
+}
+
+.row-idx {
+  color: var(--text-muted);
+}
+
+.row-class {
+  font-weight: 600;
+  color: var(--text-pure);
+  text-transform: uppercase;
+}
+
+.row-coords {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+.row-conf {
+  text-align: right;
+  font-weight: 700;
+}
+
+/* Telemetry Actions */
+.telemetry-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.telemetry-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-silver);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.75rem;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.telemetry-btn:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Slider Controls */
+.telemetry-slider-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.slider-track-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.aerospace-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.15);
+  height: 2px;
+  outline: none;
+  cursor: pointer;
+  width: 140px;
+}
+
+.aerospace-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #000000;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  position: relative;
+  z-index: 2;
+}
+
+.slider-ticks {
+  position: relative;
+  width: 100%;
+  margin-top: 5px;
+  height: 12px;
+}
+
+.tick-rec {
+  position: absolute;
+  left: 23%;
+  transform: translateX(-50%);
+  font-size: 0.58rem;
+  color: #22c55e;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.slider-warning {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: 2px;
+  white-space: nowrap;
+  z-index: 20;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  animation: fadeInWarning 0.2s ease-in-out;
+}
+
+@keyframes fadeInWarning {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   FAILURE MODES & SPECIFICATIONS (Tesla / Aerospace FMEA Architecture)
+   ========================================================================== */
+.fmea-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+
+@media (max-width: 1024px) {
+  .fmea-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fmea-cell {
+  background: var(--bg-pitch);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.2s;
+}
+
+.fmea-cell:hover {
+  background: var(--bg-panel);
+}
+
+.fmea-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.fmea-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.fmea-desc {
+  font-size: 0.88rem;
+  color: var(--text-silver);
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.fmea-specs {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.fmea-specs strong {
+  color: var(--text-silver);
+}
+
+/* ==========================================================================
+   DIAGNOSTICS & FLIGHT TELEMETRY (Minimalist Dark Visualizations)
+   ========================================================================== */
+.diagnostics-panel {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.diagnostics-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-panel);
+}
+
+.diag-tab {
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-hairline);
+  padding: 1.25rem 2rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.diag-tab:hover {
+  color: var(--text-pure);
+}
+
+.diag-tab.active {
+  background: var(--bg-pitch);
+  color: #ffffff;
+  border-bottom: 1px solid var(--bg-pitch);
+}
+
+.diag-body {
+  padding: 2.5rem;
+}
+
+.chart-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  .chart-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-module {
+  background: #000000;
+  border: 1px solid var(--border-hairline);
+  padding: 1.5rem;
+}
+
+.chart-module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.chart-height-box {
+  position: relative;
+  height: 290px;
+}
+
+/* Technical Blueprint Gallery */
+.blueprint-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1100px) {
+  .blueprint-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.blueprint-card {
+  background: #000000;
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.blueprint-card:hover {
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.blueprint-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  opacity: 0.85;
+  transition: opacity 0.25s;
+}
+
+.blueprint-card:hover img {
+  opacity: 1;
+}
+
+.blueprint-info {
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-silver);
+}
+
+/* ==========================================================================
+   PRODUCTION ARCHITECTURE (SpaceX Falcon / Tesla Gigafactory Pipeline)
+   ========================================================================== */
+.pipeline-track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+
+@media (max-width: 1200px) {
+  .pipeline-track {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .pipeline-track {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pipeline-node {
+  background: var(--bg-pitch);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.node-step {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.node-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.node-body {
+  font-size: 0.82rem;
+  color: var(--text-silver);
+  line-height: 1.5;
+}
+
+/* Fullscreen Modal */
+.telemetry-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(16px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.telemetry-modal.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-viewport {
+  max-width: 90vw;
+  max-height: 90vh;
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  background: #000000;
+  padding: 1rem;
+}
+
+.modal-viewport img {
+  max-width: 100%;
+  max-height: 80vh;
+  display: block;
+}
+
+.modal-dismiss {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FOOTER (SpaceX / Tesla Minimalist Footer)
+   ========================================================================== */
+.spacex-footer {
+  border-top: 1px solid var(--border-hairline);
+  padding: 4rem 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--text-pure);
+}

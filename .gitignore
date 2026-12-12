@@ -1,0 +1,36 @@
+# Local development environments and editor settings
+venv/
+.venv/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Training data, source downloads, caches, and generated inference output
+dataset/
+DeepPCB/
+preprocessed_data/
+runs/
+*.cache
+
+# Training experiments and duplicate model exports (the deployable weight is kept)
+/model/*
+yolov8n.pt
+online_test.jpg
+*.onnx
+*.tflite
+
+# Keep the files needed to run the web demo
+!weights/
+!weights/best.pt
+!/model/yolov8n_pcb/
+/model/yolov8n_pcb/*
+!/model/yolov8n_pcb/results.csv

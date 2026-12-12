@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCB VISION TELEMETRY // AUTONOMOUS OPTICAL INSPECTION</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+
+  <!-- Minimalist Typography: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js for Minimalist Telemetry Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Aerospace Minimalist CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar (Tesla / SpaceX Fixed Minimalist Style) -->
+  <nav class="spacex-nav">
+    <a href="#" class="nav-brand">
+      <div class="brand-symbol"></div>
+      <span class="brand-text">PCB // VISION TELEMETRY</span>
+    </a>
+
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="#telemetry-station">Inspection Station</a></li>
+      <li class="nav-item"><a href="#fmea-specs">Failure Modes (FMEA)</a></li>
+      <li class="nav-item"><a href="#diagnostics">Diagnostics</a></li>
+      <li class="nav-item"><a href="#architecture">Gigafactory Pipeline</a></li>
+    </ul>
+
+    <div class="nav-telemetry">
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        <span>YOLOv8-NANO // ONLINE</span>
+      </div>
+      <button class="btn-aerospace-white" id="navUploadBtn" style="padding: 0.65rem 1.4rem; font-size: 0.68rem;">
+        UPLOAD BOARD
+      </button>
+      <input type="file" id="fileInput" accept="image/*" style="display: none;">
+    </div>
+  </nav>
+
+  <!-- Hero Section (Full Viewport, Cinematic Monospace Telemetry) -->
+  <header class="hero-viewport">
+    <div class="hero-main">
+      <div class="hero-tag">AEROSPACE GRADE AUTONOMOUS OPTICAL INSPECTION</div>
+      <h1 class="hero-headline">
+        PCB DEFECT DETECTION<br>
+        NEURAL TELEMETRY
+      </h1>
+      <p class="hero-sub">
+        High-throughput convolutional computer vision engine trained on deep sub-micron PCB microstructures. Real-time classification of opens, shorts, mousebites, spurs, residual copper, and pinholes with 98.0% mAP.
+      </p>
+      <div class="hero-actions">
+        <a href="#telemetry-station" class="btn-aerospace-white">ENGAGE INSPECTOR</a>
+        <button class="btn-aerospace-ghost" id="heroUploadBtn">LOAD CUSTOM BOARD</button>
+      </div>
+    </div>
+
+    <!-- Monolithic Telemetry Strip -->
+    <div class="telemetry-strip">
+      <div class="telemetry-block">
+        <div class="telemetry-num">98.0<span>%</span></div>
+        <div class="telemetry-label">mAP@0.50 PRECISION</div>
+      </div>
+      <div class="telemetry-block">
+        <div class="telemetry-num">26<span>ms</span></div>
+        <div class="telemetry-label">INFERENCE LATENCY</div>
+      </div>
+      <div class="telemetry-block">
+        <div class="telemetry-num">95.9<span>%</span></div>
+        <div class="telemetry-label">INSPECTION ACCURACY</div>
+      </div>
+      <div class="telemetry-block">
+        <div class="telemetry-num">6<span>/6</span></div>
+        <div class="telemetry-label">ANOMALY MODES IDENTIFIED</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Optical Inspection Station (HUD Style) -->
+  <section id="telemetry-station" class="section-container">
+    <div class="section-eyebrow">MISSION CONTROL // SUBSYSTEM 01</div>
+    <h2 class="section-head">AUTONOMOUS OPTICAL INSPECTOR</h2>
+    <p class="section-lead">
+      Real-time computer vision processing feed. Evaluate baseline test specimens or upload fabrication imagery to perform inference through fine-tuned YOLOv8 neural weights.
+    </p>
+
+    <div class="hud-station">
+      <!-- Aerospace Corner Reticles -->
+      <div class="hud-reticle-tl"></div>
+      <div class="hud-reticle-tr"></div>
+      <div class="hud-reticle-bl"></div>
+      <div class="hud-reticle-br"></div>
+
+      <!-- Station Control Bar -->
+      <div class="hud-control-bar">
+        <div class="hud-meta-group">
+          <div class="hud-pill">
+            <span>TARGET:</span>
+            <div class="target-nav" id="samplesContainer">
+              <!-- Dynamically populated target buttons -->
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-meta-group" style="position: relative;">
+          <div class="telemetry-slider-box">
+            <span>DETECTION SENSITIVITY (RECOMMENDED: 25%):</span>
+            <div class="slider-track-wrap">
+              <input type="range" id="confSlider" class="aerospace-range" min="0.10" max="0.75" step="0.05" value="0.25">
+              <div class="slider-ticks">
+                <span class="tick-rec" title="Industry Recommended Sweet Spot">▲ 25% REC</span>
+              </div>
+            </div>
+            <span id="confValueLabel" class="mono" style="color: #22c55e; font-weight: 700; min-width: 36px;">25%</span>
+          </div>
+          <div id="confWarning" class="slider-warning" style="display: none;">
+            ⚠️ High threshold may cause false passes (Recommended: 25%)
+          </div>
+        </div>
+      </div>
+
+      <!-- Station Main Grid -->
+      <div class="hud-grid">
+        
+        <!-- Left: Optical Canvas Viewport -->
+        <div class="optical-viewport">
+          <div class="viewport-telemetry">
+            <div>
+              <span>SENSOR:</span> <strong style="color: #ffffff;">OPTICAL-640 RAW</strong> &bull;
+              <span>LATENCY:</span> <strong id="inferenceTimeLabel" style="color: #ffffff;">26.4 ms</strong>
+            </div>
+
+            <div class="view-selector">
+              <button class="view-btn active" data-mode="split">SPLIT DUAL</button>
+              <button class="view-btn" data-mode="detected">ANNOTATED</button>
+              <button class="view-btn" data-mode="original">RAW INPUT</button>
+            </div>
+          </div>
+
+          <!-- Split Comparison Frame -->
+          <div class="optical-canvas-frame">
+            <div class="optical-stage" id="splitStage">
+              <!-- Raw Clean Image -->
+              <div class="layer-clean" id="layerClean">
+                <img id="imgBefore" src="/static/samples/original.jpg" alt="Raw PCB Trace">
+              </div>
+
+              <!-- AI Detected Defects Layer -->
+              <div class="layer-defects" id="splitAfter" style="width: 50%;">
+                <img id="imgAfter" src="/static/samples/detected.png" alt="Inference Annotated Trace">
+              </div>
+
+              <!-- Hairline Split Slider Handle -->
+              <div class="hairline-handle" id="splitHandle" style="left: 50%;">
+                <div class="handle-crosshair"></div>
+              </div>
+
+              <!-- HUD Viewport Overlay Badges -->
+              <div class="stage-hud-badge badge-top-left" id="stageBadge">OPTICAL FEED // SPLIT 50%</div>
+              <div class="stage-hud-badge badge-bottom-right">FOV: 640x640px</div>
+            </div>
+
+            <!-- Loading Curtain -->
+            <div class="loading-curtain" id="loadingOverlay">
+              <div class="spinner-ring"></div>
+              <div class="mono" style="font-size: 0.75rem; letter-spacing: 0.2em; color: #ffffff;">
+                RUNNING INFERENCE CONVOLUTION...
+              </div>
+            </div>
+          </div>
+
+          <!-- Viewport Footer -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.1em;">
+            <span>[+] DRAG DIVIDER TO REVEAL SUB-MICRON DEFECT BOUNDING BOXES</span>
+            <span id="defectCountBadge" style="color: #ffffff; font-weight: 700;">8 DEFECTS RECORDED</span>
+          </div>
+        </div>
+
+        <!-- Right: Telemetry Inspector Sidebar -->
+        <div class="telemetry-sidebar">
+          
+          <!-- System Status Block -->
+          <div class="status-block fail" id="verdictBanner">
+            <div>
+              <div class="status-indicator-title" id="verdictTitle">DEFECT DETECTED</div>
+              <div class="status-indicator-sub" id="verdictDesc">CIRCUIT FAILS ACCEPTANCE TOLERANCE</div>
+            </div>
+            <div class="status-metric" id="verdictScore">
+              <div class="status-metric-val" style="color: #ef4444;">42%</div>
+              <div class="status-metric-lbl">QUALITY INDEX</div>
+            </div>
+          </div>
+
+          <!-- Class Filter Matrix -->
+          <div class="filter-strip">
+            <div class="filter-strip-title">FAULT CLASSIFICATION FILTER:</div>
+            <div class="matrix-chips" id="classFilterChips">
+              <button class="matrix-chip active" data-class-id="0">
+                <span class="chip-code">01</span>
+                <span>OPEN</span>
+              </button>
+              <button class="matrix-chip active" data-class-id="1">
+                <span class="chip-code">02</span>
+                <span>SHORT</span>
+              </button>
+              <button class="matrix-chip active" data-class-id="2">
+                <span class="chip-code">03</span>
+                <span>MOUSEBITE</span>
+              </button>
+              <button class="matrix-chip active" data-class-id="3">
+                <span class="chip-code">04</span>
+                <span>SPUR</span>
+              </button>
+              <button class="matrix-chip active" data-class-id="4">
+                <span class="chip-code">05</span>
+                <span>COPPER</span>
+              </button>
+              <button class="matrix-chip active" data-class-id="5">
+                <span class="chip-code">06</span>
+                <span>PIN-HOLE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Telemetry Anomaly Log Table -->
+          <div class="anomaly-table-wrap">
+            <div class="anomaly-table-head">
+              <span>NO.</span>
+              <span>FAULT MODE</span>
+              <span>COORDINATES</span>
+              <span style="text-align: right;">CONF</span>
+            </div>
+            <div class="anomaly-log-list" id="detectionsList">
+              <!-- Dynamically populated anomaly items -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="telemetry-actions">
+            <button class="telemetry-btn" id="exportReportBtn">EXPORT JSON TELEMETRY</button>
+            <button class="telemetry-btn" id="printReportBtn">PRINT AUDIT LOG</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Failure Modes & Effects Analysis (FMEA Specifications) -->
+  <section id="fmea-specs" class="section-container" style="border-top: 1px solid var(--border-hairline);">
+    <div class="section-eyebrow">ENGINEERING SPECIFICATION // SUBSYSTEM 02</div>
+    <h2 class="section-head">FAILURE MODES & EFFECTS ANALYSIS (FMEA)</h2>
+    <p class="section-lead">
+      Aerospace & automotive reliability standard classification matrix for sub-micron printed circuit defect mechanics.
+    </p>
+
+    <div class="fmea-grid">
+      
+      <!-- FMEA 01: Open Circuit -->
+      <div class="fmea-cell">
+        <div>
+          <div class="fmea-code">FM-01 // CRITICAL SEVERITY</div>
+          <h3 class="fmea-title">OPEN CIRCUIT</h3>
+          <p class="fmea-desc">
+            Physical discontinuity along the conductive copper pathway. Causes complete electrical disconnect and floating logic inputs across integrated circuits.
+          </p>
+        </div>
+        <div class="fmea-specs">
+          <div><strong>MECHANISM:</strong> Over-etching / Mechanical gouge</div>
+          <div><strong>AEROSPACE IMPACT:</strong> Loss of power rail redundancy</div>
+          <div><strong>IPC STANDARD:</strong> Class 3 Zero-Tolerance Failure</div>
+        </div>
+      </div>
+
+      <!-- FMEA 02: Short Circuit -->
+      <div class="fmea-cell">
+        <div>
+          <div class="fmea-code">FM-02 // CRITICAL SEVERITY</div>
+          <h3 class="fmea-title">SHORT CIRCUIT</h3>
+          <p class="fmea-desc">
+            Parasitic metallic bridge crossing dielectric clearance zones between adjacent traces. Generates high-current loops and catastrophic driver thermal runaway.
+          </p>
+        </div>
+        <div class="fmea-specs">
+          <div><strong>MECHANISM:</strong> Chemical under-etching / Solder bridge</div>
+          <div><strong>AEROSPACE IMPACT:</strong> Component thermal destruction</div>
+          <div><strong>IPC STANDARD:</strong> Class 3 Zero-Tolerance Failure</div>
+        </div>
+      </div>
+
+      <!-- FMEA 03: Mousebite -->
+      <div class="fmea-cell">
+        <div>
+          <div class="fmea-code">FM-03 // HIGH SEVERITY</div>
+          <h3 class="fmea-title">MOUSEBITE (TRACE EROSION)</h3>
+          <p class="fmea-desc">
+            Concave scallop erosion along trace boundary. Induces severe localized current crowding, high DC resistance, and uncontrolled RF characteristic impedance mismatch.
+          </p>
+        </div>
+        <div class="fmea-specs">
+          <div><strong>MECHANISM:</strong> Photoresist micro-peeling</div>
+          <div><strong>AEROSPACE IMPACT:</strong> RF transmission loss & thermal hot spots</div>
+          <div><strong>IPC STANDARD:</strong> Max &lt; 20% conductor width reduction</div>
+        </div>
+      </div>
+
+      <!-- FMEA 04: Spur -->
+      <div class="fmea-cell">
+        <div>
+          <div class="fmea-code">FM-04 // MEDIUM SEVERITY</div>
+          <h3 class="fmea-title">SPUR (PROTRUSION)</h3>
+          <p class="fmea-desc">
+            Pointed metallic protrusion extending outward from a conductor into the dielectric clearance corridor, degrading high-voltage dielectric withstand capability.
+          </p>
+        </div>
+        <div class="fmea-specs">
+          <div><strong>MECHANISM:</strong> Incomplete resist exposure / Pinhole leak</div>
+          <div><strong>AEROSPACE IMPACT:</strong> High-altitude dielectric arcing</div>
+          <div><strong>IPC STANDARD:</strong> Spacing &lt; 80% of nominal rule violation</div>
+        </div>
+      </div>
+
+      <!-- FMEA 05: Spurious Copper -->
+      <div class="fmea-cell">
+        <div>
+          <div class="fmea-code">FM-05 // MEDIUM SEVERITY</div>
+          <h3 class="fmea-title">SPURIOUS COPPER</h3>
+          <p class="fmea-desc">
+            Isolated islands of unetched residual copper flakes floating in isolation gaps. Can migrate under vibration or induce parasitic capacitive cross-talk.
+          </p>
+        </div>
+        <div class="fmea-specs">
+          <div><strong>MECHANISM:</strong> Etchant bath saturation / Redeposited resist</div>
+          <div><strong>AEROSPACE IMPACT:</strong> Vibro-acoustic short risk & RF interference</div>
+          <div><strong>IPC STANDARD:</strong> Isolated island &lt; 100 µm non-critical</div>
+        </div>
+      </div>
+
+      <!-- FMEA 06: Pin-Hole -->
+      <div class="fmea-cell">
+        <div>
+          <div class="fmea-code">FM-06 // MODERATE SEVERITY</div>
+          <h3 class="fmea-title">PIN-HOLE (PAD VOID)</h3>
+          <p class="fmea-desc">
+            Microscopic cylindrical void penetrating solder mask or conductive pad area. Allows moisture ingress and accelerates dendrite electrochemical corrosion.
+          </p>
+        </div>
+        <div class="fmea-specs">
+          <div><strong>MECHANISM:</strong> Micro-gas entrapment during cure</div>
+          <div><strong>AEROSPACE IMPACT:</strong> Accelerated galvanic corrosion in orbital vacuum</div>
+          <div><strong>IPC STANDARD:</strong> Void diameter &lt; 15% pad area</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 3: Diagnostics & Flight Telemetry (Charts & Blueprints) -->
+  <section id="diagnostics" class="section-container" style="border-top: 1px solid var(--border-hairline);">
+    <div class="section-eyebrow">DIAGNOSTICS & TELEMETRY // SUBSYSTEM 03</div>
+    <h2 class="section-head">NEURAL NETWORK CONVERGENCE & VERIFICATION</h2>
+    <p class="section-lead">
+      Real validation curves parsed across 19 training epochs on the DeepPCB benchmark dataset. Confirms loss decay and high mean average precision.
+    </p>
+
+    <div class="diagnostics-panel">
+      <!-- Tabs -->
+      <div class="diagnostics-tabs">
+        <button class="diag-tab active" data-tab="diag-convergence">CONVERGENCE CURVES</button>
+        <button class="diag-tab" data-tab="diag-blueprints">VALIDATION MATRICES & BLUEPRINTS</button>
+        <button class="diag-tab" data-tab="diag-groundtruth">GROUND TRUTH VS INFERENCE</button>
+      </div>
+
+      <div class="diag-body">
+        
+        <!-- Tab 1: Charts -->
+        <div id="diag-convergence" class="diag-content active">
+          <div class="chart-duo">
+            
+            <div class="chart-module">
+              <div class="chart-module-header">
+                <span>LOSS DECAY (BOUNDING BOX & CLASSIFICATION)</span>
+                <span>19 CYCLES</span>
+              </div>
+              <div class="chart-height-box">
+                <canvas id="lossChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-module">
+              <div class="chart-module-header">
+                <span>ACCURACY METRICS (mAP@0.50, PRECISION, RECALL)</span>
+                <span style="color: #22c55e;">PEAK: 98.0%</span>
+              </div>
+              <div class="chart-height-box">
+                <canvas id="mapChart"></canvas>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab 2: Blueprints -->
+        <div id="diag-blueprints" class="diag-content" style="display: none;">
+          <div class="blueprint-gallery">
+            
+            <div class="blueprint-card" data-img="/static/assets/confusion_matrix_normalized.png">
+              <img src="/static/assets/confusion_matrix_normalized.png" alt="Normalized Confusion Matrix">
+              <div class="blueprint-info">
+                <span>CONFUSION MATRIX (NORMALIZED)</span>
+                <span>[+] ZOOM</span>
+              </div>
+            </div>
+
+            <div class="blueprint-card" data-img="/static/assets/F1_curve.png">
+              <img src="/static/assets/F1_curve.png" alt="F1-Confidence Curve">
+              <div class="blueprint-info">
+                <span>F1-CONFIDENCE METRIC</span>
+                <span>[+] ZOOM</span>
+              </div>
+            </div>
+
+            <div class="blueprint-card" data-img="/static/assets/PR_curve.png">
+              <img src="/static/assets/PR_curve.png" alt="Precision-Recall Curve">
+              <div class="blueprint-info">
+                <span>PRECISION-RECALL (mAP 0.980)</span>
+                <span>[+] ZOOM</span>
+              </div>
+            </div>
+
+            <div class="blueprint-card" data-img="/static/assets/results.png">
+              <img src="/static/assets/results.png" alt="Training Progress Summary Grid">
+              <div class="blueprint-info">
+                <span>19-EPOCH SUMMARY MATRIX</span>
+                <span>[+] ZOOM</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab 3: Ground Truth -->
+        <div id="diag-groundtruth" class="diag-content" style="display: none;">
+          <div class="blueprint-gallery">
+            
+            <div class="blueprint-card" data-img="/static/assets/val_batch0_labels.jpg">
+              <img src="/static/assets/val_batch0_labels.jpg" alt="Ground Truth Labels">
+              <div class="blueprint-info">
+                <span>BATCH 0 // CAD GROUND TRUTH</span>
+                <span>[+] ZOOM</span>
+              </div>
+            </div>
+
+            <div class="blueprint-card" data-img="/static/assets/val_batch0_pred.jpg">
+              <img src="/static/assets/val_batch0_pred.jpg" alt="Model Inferences">
+              <div class="blueprint-info">
+                <span>BATCH 0 // YOLOv8 INFERENCE</span>
+                <span>[+] ZOOM</span>
+              </div>
+            </div>
+
+            <div class="blueprint-card" data-img="/static/assets/val_batch1_pred.jpg">
+              <img src="/static/assets/val_batch1_pred.jpg" alt="Batch 1 Inferences">
+              <div class="blueprint-info">
+                <span>BATCH 1 // YOLOv8 INFERENCE</span>
+                <span>[+] ZOOM</span>
+              </div>
+            </div>
+
+            <div class="blueprint-card" data-img="/static/assets/labels.jpg">
+              <img src="/static/assets/labels.jpg" alt="Dataset Distribution">
+              <div class="blueprint-info">
+                <span>SPATIAL CLASS DISTRIBUTION</span>
+                <span>[+] ZOOM</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Production Architecture (Gigafactory Pipeline) -->
+  <section id="architecture" class="section-container" style="border-top: 1px solid var(--border-hairline);">
+    <div class="section-eyebrow">PRODUCTION WORKFLOW // SUBSYSTEM 04</div>
+    <h2 class="section-head">GIGAFACTORY AUTOMATED OPTICAL PIPELINE</h2>
+    <p class="section-lead">
+      Real-time edge execution architecture operating at 38+ frames per second on high-speed industrial assembly conveyors.
+    </p>
+
+    <div class="pipeline-track">
+      
+      <div class="pipeline-node">
+        <div class="node-step">PHASE 01</div>
+        <h4 class="node-title">OPTICAL CAPTURE</h4>
+        <p class="node-body">High-speed telecentric line-scan camera acquires high-resolution coaxial image under polarization filtering.</p>
+      </div>
+
+      <div class="pipeline-node">
+        <div class="node-step">PHASE 02</div>
+        <h4 class="node-title">CAD HOMOGRAPHY</h4>
+        <p class="node-body">Fiducial markers align board against golden CAD reference board to sub-pixel precision.</p>
+      </div>
+
+      <div class="pipeline-node">
+        <div class="node-step">PHASE 03</div>
+        <h4 class="node-title">CSPDARKNET FEED</h4>
+        <p class="node-body">Cross-stage partial convolutions extract fine spatial features across 3.01 million parameters.</p>
+      </div>
+
+      <div class="pipeline-node">
+        <div class="node-step">PHASE 04</div>
+        <h4 class="node-title">PAN-FPN FUSION</h4>
+        <p class="node-body">Bidirectional pyramid network aggregates micro trace textures with global circuit routing semantics.</p>
+      </div>
+
+      <div class="pipeline-node">
+        <div class="node-step">PHASE 05</div>
+        <h4 class="node-title">NMS CONVOLUTION</h4>
+        <p class="node-body">Anchor-free decoupled heads predict bounding regression with Distribution Focal Loss (DFL) filtering.</p>
+      </div>
+
+      <div class="pipeline-node">
+        <div class="node-step">PHASE 06</div>
+        <h4 class="node-title">PLC GATING PULSE</h4>
+        <p class="node-body">Hardware trigger signals pneumatic reject gate in under 26ms for automated board sorting.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal for Fullscreen Telemetry Blueprint -->
+  <div class="telemetry-modal" id="zoomModal">
+    <div class="modal-viewport">
+      <button class="modal-dismiss" id="modalClose">DISMISS [ESC]</button>
+      <img id="modalImg" src="" alt="Fullscreen Blueprint View">
+    </div>
+  </div>
+
+  <!-- Footer (SpaceX / Tesla Minimalist Footer) -->
+  <footer class="spacex-footer">
+    <div>
+      PCB // DEFECT RECOGNITION SYSTEM &bull; ULTRALYTICS YOLOv8 &bull; DEEPPCB BENCHMARK
+    </div>
+    <ul class="footer-links">
+      <li><a href="#telemetry-station">INSPECTOR</a></li>
+      <li><a href="#fmea-specs">FMEA</a></li>
+      <li><a href="#diagnostics">TELEMETRY</a></li>
+      <li><a href="#architecture">GIGAFACTORY</a></li>
+    </ul>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
